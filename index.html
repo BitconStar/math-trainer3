@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Математика для 6 класса</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Модальное окно для ввода данных ученика -->
+      <div class="modal-overlay" id="name-modal">
+        <div class="modal-content">
+          <h2>📝 Введите ваши данные</h2>
+          <input
+            type="text"
+            id="student-class"
+            placeholder="Класс (например: 6А)"
+            class="name-input"
+            maxlength="10"
+          />
+          <input
+            type="text"
+            id="student-lastname"
+            placeholder="Фамилия"
+            class="name-input"
+            maxlength="30"
+          />
+          <input
+            type="text"
+            id="student-firstname"
+            placeholder="Имя"
+            class="name-input"
+            maxlength="30"
+          />
+          <button id="start-btn" class="start-button">Начать решение</button>
+        </div>
+      </div>
+
+      <!-- Модальное окно таблицы лидеров -->
+      <div class="modal-overlay" id="leaderboard-modal">
+        <div class="modal-content leaderboard-modal">
+          <button class="close-btn" id="close-leaderboard">✕</button>
+          <h2>🏆 Таблица лидеров класса</h2>
+          <div class="leaderboard-table-container">
+            <table class="leaderboard-table" id="leaderboard-table">
+              <thead>
+                <tr>
+                  <th class="rank">#</th>
+                  <th class="name">Ученик</th>
+                  <th class="correct">✅ Правильно</th>
+                  <th class="wrong">❌ Неправильно</th>
+                  <th class="total">📊 Всего</th>
+                  <th class="percentage">% Успеха</th>
+                  <th class="date">📅 Дата</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Модальное окно с неправильными примерами -->
+      <div class="modal-overlay hidden" id="mistakes-modal">
+        <div class="modal-content mistakes-modal">
+          <button class="close-btn" id="close-mistakes">✕</button>
+          <h2 id="mistakes-title">❌ Неправильные примеры</h2>
+          <div class="mistakes-container" id="mistakes-container"></div>
+        </div>
+      </div>
+
+      <div class="header">
+        <div class="header-top">
+          <h1>🎓 Математический Тренажер</h1>
+          <button class="leaderboard-btn" id="leaderboard-btn">
+            🏆 Таблица лидеров
+          </button>
+        </div>
+        <div class="current-student">
+          Студент: <span id="current-student-name" class="student-name">-</span>
+          <button class="change-name-btn" id="change-name-btn">
+            ✎ Изменить
+          </button>
+        </div>
+        <div class="stats">
+          <span>Правильно: <strong id="correct-count">0</strong></span>
+          <span>Неправильно: <strong id="wrong-count">0</strong></span>
+          <span>Примеров решено: <strong id="total-count">0</strong></span>
+          <span class="percentage"
+            >Успех: <strong id="percentage-count">0%</strong></span
+          >
+        </div>
+      </div>
+
+      <div class="game-area">
+        <div class="example-card">
+          <div class="example-display" id="example">
+            <span class="number" id="num1">5</span>
+            <span class="operator" id="operator">+</span>
+            <span class="number" id="num2">3</span>
+            <span class="equals">=</span>
+          </div>
+
+          <div class="answer-section">
+            <div class="answer-input" id="answer-input" tabindex="0">
+              <span id="answer-text"></span>
+              <span class="cursor" id="cursor"></span>
+            </div>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+        </div>
+      </div>
+
+      <!-- Виртуальная клавиатура -->
+      <div class="keyboard-section">
+        <h3>Виртуальная клавиатура</h3>
+        <div class="virtual-keyboard" id="virtual-keyboard">
+          <button class="key-button" data-value="1">1</button>
+          <button class="key-button" data-value="2">2</button>
+          <button class="key-button" data-value="3">3</button>
+          <button class="key-button" data-value="4">4</button>
+          <button class="key-button" data-value="5">5</button>
+          <button class="key-button" data-value="6">6</button>
+          <button class="key-button" data-value="7">7</button>
+          <button class="key-button" data-value="8">8</button>
+          <button class="key-button" data-value="9">9</button>
+          <button class="key-button" data-value="0">0</button>
+          <button class="key-button minus-button" data-value="-">−</button>
+          <button class="key-button delete-button" id="delete-btn">
+            ⌫ Удалить
+          </button>
+        </div>
+      </div>
+
+      <div class="button-section">
+        <button class="submit-button" id="submit-btn">ОТВЕТИТЬ</button>
+        <button class="next-button" id="next-btn">➜ Дальше</button>
+      </div>
+
+      <div class="info-section">
+        <p>👆 Нажимайте на кнопки виртуальной клавиатуры для ввода ответа</p>
+        <p>Выберите тип примеров:</p>
+        <div class="operation-selector">
+          <label
+            ><input type="checkbox" id="addition" checked /> ➕ Сложение</label
+          >
+          <label
+            ><input type="checkbox" id="subtraction" checked /> ➖
+            Вычитание</label
+          >
+          <label
+            ><input type="checkbox" id="multiplication" checked /> ✖
+            Умножение</label
+          >
+          <label
+            ><input type="checkbox" id="division" checked /> ÷ Деление</label
+          >
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
